@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vaccination Schedule</title>
+
+<style>
+body { font-family: Arial; margin:20px; }
+
+/* 버튼 */
+button { margin-right:10px; padding:6px 12px; }
+
+/* 테이블 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 11px;
+  padding: 4px;
+  height: 28px;
+  position: relative;
+}
+
+th {
+  background: #8b5e3c;
+  color: white;
+}
+
+.left {
+  background: #f3e4c8;
+  font-weight: bold;
+}
+
+/* 바 형태 (핵심) */
+.bar {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  right: 2px;
+  bottom: 4px;
+  border-radius: 6px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 색 */
+.yellow { background:#ffe96b; }
+.orange { background:#f7b58c; }
+.purple { background:#d6b3ff; }
+
+/* 혼합백신 표시 */
+.combo {
+  font-size: 9px;
+  color: #333;
+  margin-top: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="changeLang('en')">English</button>
+<button onclick="changeLang('zh')">中文</button>
+<button onclick="changeLang('vi')">Tiếng Việt</button>
+
+<h2 id="title">Child Vaccination Schedule</h2>
+
+<table>
+<tr>
+<th id="disease">Disease</th>
+<th>출생</th><th>4주</th><th>1개월</th><th>2개월</th><th>4개월</th><th>6개월</th>
+<th>12개월</th><th>15개월</th><th>18개월</th>
+<th>19-23개월</th><th>24-35개월</th>
+<th>4세</th><th>6세</th><th>11세</th><th>12세</th>
+</tr>
+
+<!-- BCG -->
+<tr>
+<td class="left" id="bcg">BCG</td>
+<td><div class="bar yellow">1차</div></td>
+<td colspan="15"></td>
+</tr>
+
+<!-- HepB -->
+<tr>
+<td class="left" id="hepB">Hepatitis B</td>
+<td><div class="bar yellow">1차</div></td>
+<td></td>
+<td></td>
+<td><div class="bar yellow">2차</div></td>
+<td></td>
+<td><div class="bar yellow">3차</div></td>
+<td colspan="10"></td>
+</tr>
+
+<!-- DTaP + IPV + Hib 혼합 -->
+<tr>
+<td class="left" id="combo1">
+DTaP/IPV/Hib
+<div class="combo">(혼합백신)</div>
+</td>
+
+<td></td><td></td><td></td>
+
+<td><div class="bar yellow">1차</div></td>
+<td><div class="bar yellow">2차</div></td>
+<td><div class="bar yellow">3차</div></td>
+
+<td></td>
+
+<td><div class="bar orange">4차</div></td>
+
+<td></td><td></td><td></td>
+
+<td><div class="bar orange">5차</div></td>
+
+<td colspan="3"></td>
+</tr>
+
+<!-- 폐렴구균 -->
+<tr>
+<td class="left" id="pneumo">Pneumococcal</td>
+
+<td></td><td></td><td></td>
+
+<td><div class="bar yellow">1</div></td>
+<td><div class="bar yellow">2</div></td>
+<td><div class="bar yellow">3</div></td>
+
+<td></td>
+
+<td><div class="bar orange">4</div></td>
+
+<td colspan="7"></td>
+</tr>
+
+<!-- 로타 -->
+<tr>
+<td class="left" id="rota">Rotavirus</td>
+
+<td></td><td></td><td></td>
+
+<td><div class="bar yellow">1</div></td>
+<td><div class="bar yellow">2</div></td>
+<td><div class="bar yellow">3</div></td>
+
+<td colspan="9"></td>
+</tr>
+
+<!-- MMR -->
+<tr>
+<td class="left" id="mmr">MMR</td>
+
+<td></td><td></td><td></td><td></td><td></td><td></td>
+
+<td><div class="bar yellow">1차</div></td>
+
+<td></td><td></td><td></td>
+
+<td></td>
+
+<td><div class="bar orange">2차</div></td>
+
+<td colspan="3"></td>
+</tr>
+
+<!-- 수두 -->
+<tr>
+<td class="left" id="var">Varicella</td>
+
+<td></td><td></td><td></td><td></td><td></td><td></td>
+
+<td><div class="bar yellow">1차</div></td>
+
+<td colspan="8"></td>
+</tr>
+
+<!-- 일본뇌염 -->
+<tr>
+<td class="left" id="jap">Japanese Encephalitis</td>
+
+<td></td><td></td><td></td><td></td><td></td><td></td>
+
+<td><div class="bar yellow">1</div></td>
+<td><div class="bar yellow">2</div></td>
+
+<td></td>
+
+<td><div class="bar orange">3</div></td>
+
+<td></td>
+
+<td></td>
+
+<td><div class="bar orange">4</div></td>
+
+<td colspan="2"></td>
+</tr>
+
+<!-- 인플루엔자 (연속 바 핵심) -->
+<tr>
+<td class="left" id="flu">Influenza</td>
+<td colspan="15">
+<div class="bar yellow">매년 접종</div>
+</td>
+</tr>
+
+<!-- HPV -->
+<tr>
+<td class="left" id="hpv">HPV</td>
+<td colspan="13"></td>
+<td><div class="bar yellow">1</div></td>
+<td><div class="bar yellow">2</div></td>
+</tr>
+
+<!-- 고위험군 표시 -->
+<tr>
+<td class="left">고위험군</td>
+<td colspan="15">
+<div class="bar purple">고위험군에 한하여 접종</div>
+</td>
+</tr>
+
+</table>
+
+<script>
+const translations = {
+  en: {
+    title: "Child Vaccination Schedule",
+    disease: "Disease",
+    bcg: "BCG",
+    hepB: "Hepatitis B",
+    combo1: "DTaP / Polio / Hib (Combination)",
+    pneumo: "Pneumococcal",
+    rota: "Rotavirus",
+    mmr: "MMR",
+    var: "Varicella",
+    jap: "Japanese Encephalitis",
+    flu: "Influenza",
+    hpv: "HPV"
+  },
+  zh: {
+    title: "儿童疫苗接种时间表",
+    disease: "疾病",
+    bcg: "卡介苗",
+    hepB: "乙肝",
+    combo1: "联合疫苗(DTaP/脊灰/Hib)",
+    pneumo: "肺炎球菌",
+    rota: "轮状病毒",
+    mmr: "麻腮风",
+    var: "水痘",
+    jap: "日本脑炎",
+    flu: "流感",
+    hpv: "HPV"
+  },
+  vi: {
+    title: "Lịch tiêm chủng trẻ em",
+    disease: "Bệnh",
+    bcg: "BCG",
+    hepB: "Viêm gan B",
+    combo1: "Vắc xin phối hợp",
+    pneumo: "Phế cầu",
+    rota: "Rota",
+    mmr: "MMR",
+    var: "Thủy đậu",
+    jap: "Viêm não Nhật Bản",
+    flu: "Cúm",
+    hpv: "HPV"
+  }
+};
+
+function changeLang(lang){
+  let t = translations[lang];
+  document.getElementById("title").innerText = t.title;
+  document.getElementById("disease").innerText = t.disease;
+
+  for (let key in t){
+    if(document.getElementById(key)){
+      document.getElementById(key).innerText = t[key];
+    }
+  }
+}
+</script>
+
+</body>
+</html>
